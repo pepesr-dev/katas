@@ -1,0 +1,21 @@
+services:
+  oracle-db:
+    build: .
+    container_name: oracle-test
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PWD=Test1234
+      - ORACLE_CHARACTERSET=AL32UTF8
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+      #Prueba que la base de datos responde correctamente
+    healthcheck:
+      test: ["CMD", "/opt/oracle/healthcheck.sh"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+
+volumes:
+  oracle_data:

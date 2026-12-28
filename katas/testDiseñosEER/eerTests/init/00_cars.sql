@@ -1,0 +1,36 @@
+# Crear usuario > dar permisos > alter session > create table
+
+ALTER SESSION SET CURRENT_SCHEMA = test_cars;
+
+CREATE USER test_cars IDENTIFIED BY Test1234;
+
+GRANT CONNECT, RESOURCE, UNLIMITED TABLESPACE TO test_cars;
+
+CREATE TABLE COCHES (
+    ID NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    MARCA VARCHAR2(50) NOT NULL,
+    MODELO VARCHAR2(50) NOT NULL,
+    MATRICULA VARCHAR2(15) UNIQUE
+);
+
+-- 2. Insertar datos de prueba
+INSERT INTO
+    COCHES (MARCA, MODELO, MATRICULA)
+VALUES ('Seat', 'Ibiza', '1234-BBB');
+
+INSERT INTO
+    COCHES (MARCA, MODELO, MATRICULA)
+VALUES (
+        'Toyota',
+        'Corolla',
+        '5678-CCC'
+    );
+
+INSERT INTO
+    COCHES (MARCA, MODELO, MATRICULA)
+VALUES ('Peugeot', '208', '9012-DDD');
+
+-- 3. Comprobar que se han guardado
+SELECT * FROM COCHES;
+
+COMMIT;
